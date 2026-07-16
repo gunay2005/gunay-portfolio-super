@@ -7,7 +7,73 @@ import {
 } from 'lucide-react'
 import { FadeIn, Typewriter } from './components'
 
-// ========== HERO (супер эффектный с анимациями) ==========
+// ========== ANIMATED BACKGROUND COMPONENT ==========
+function AnimatedBackground() {
+  return (
+    <div className="fixed inset-0 -z-10 overflow-hidden bg-[#0a0514]">
+      {/* Animated gradient */}
+      <div 
+        className="absolute inset-0"
+        style={{
+          background: 'linear-gradient(135deg, #1a0a2e 0%, #2d1b4e 25%, #0f0518 50%, #1a0a2e 75%, #2d1b4e 100%)',
+          backgroundSize: '400% 400%',
+          animation: 'gradMove 15s ease infinite'
+        }}
+      />
+
+      {/* Floating orbs */}
+      <div className="absolute inset-0 pointer-events-none">
+        <div className="absolute w-[400px] h-[400px] rounded-full opacity-40"
+          style={{
+            background: 'radial-gradient(circle, rgba(139,92,246,0.5) 0%, transparent 70%)',
+            top: '5%', left: '5%',
+            animation: 'floatOrb1 12s ease-in-out infinite'
+          }}
+        />
+        <div className="absolute w-[300px] h-[300px] rounded-full opacity-30"
+          style={{
+            background: 'radial-gradient(circle, rgba(236,72,153,0.5) 0%, transparent 70%)',
+            top: '60%', right: '10%',
+            animation: 'floatOrb2 15s ease-in-out infinite'
+          }}
+        />
+        <div className="absolute w-[350px] h-[350px] rounded-full opacity-25"
+          style={{
+            background: 'radial-gradient(circle, rgba(99,102,241,0.5) 0%, transparent 70%)',
+            bottom: '5%', left: '40%',
+            animation: 'floatOrb3 18s ease-in-out infinite'
+          }}
+        />
+        <div className="absolute w-[250px] h-[250px] rounded-full opacity-20"
+          style={{
+            background: 'radial-gradient(circle, rgba(168,85,247,0.6) 0%, transparent 70%)',
+            top: '30%', right: '30%',
+            animation: 'floatOrb4 10s ease-in-out infinite'
+          }}
+        />
+      </div>
+
+      {/* Subtle grid */}
+      <div 
+        className="absolute inset-0 opacity-20"
+        style={{
+          backgroundImage: 'linear-gradient(rgba(139,92,246,0.15) 1px, transparent 1px), linear-gradient(90deg, rgba(139,92,246,0.15) 1px, transparent 1px)',
+          backgroundSize: '60px 60px'
+        }}
+      />
+
+      {/* Noise texture overlay */}
+      <div 
+        className="absolute inset-0 opacity-[0.03]"
+        style={{
+          backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E")`
+        }}
+      />
+    </div>
+  )
+}
+
+// ========== HERO ==========
 export function Hero() {
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 })
   const [isLoaded, setIsLoaded] = useState(false)
@@ -18,7 +84,7 @@ export function Hero() {
     const handleMouseMove = (e) => {
       if (heroRef.current) {
         const rect = heroRef.current.getBoundingClientRect()
-        setMousePos({ 
+        setMousePos({
           x: ((e.clientX - rect.left) / rect.width - 0.5) * 20,
           y: ((e.clientY - rect.top) / rect.height - 0.5) * 20
         })
@@ -34,36 +100,10 @@ export function Hero() {
   }
 
   return (
-    <section id="home" ref={heroRef} className="relative min-h-screen flex items-center bg-[#0a0a0f] overflow-hidden">
-      {/* Анимированный grid background */}
-      <div className="absolute inset-0 opacity-30" 
-        style={{ 
-          backgroundImage: 'linear-gradient(rgba(139, 92, 246, 0.15) 1px, transparent 1px), linear-gradient(90deg, rgba(139, 92, 246, 0.15) 1px, transparent 1px)',
-          backgroundSize: '60px 60px',
-          transform: `translate(${mousePos.x * 0.5}px, ${mousePos.y * 0.5}px)`,
-          transition: 'transform 0.3s ease-out'
-        }} 
-      />
-
-      {/* Плавающие частицы */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        {[...Array(20)].map((_, i) => (
-          <div
-            key={i}
-            className="absolute w-2 h-2 bg-purple-500/20 rounded-full animate-float"
-            style={{
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
-              animationDelay: `${i * 0.5}s`,
-              animationDuration: `${3 + Math.random() * 4}s`,
-            }}
-          />
-        ))}
-      </div>
-
+    <section id="home" ref={heroRef} className="relative min-h-screen flex items-center overflow-hidden">
       <div className="relative z-10 max-w-7xl mx-auto px-6 py-32 w-full">
         <div className="grid md:grid-cols-2 gap-12 items-center">
-          {/* Левая часть — текст с анимациями */}
+          {/* Left — text */}
           <div className={`transition-all duration-1000 ${isLoaded ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-10'}`}>
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-400 text-sm mb-6 animate-pulse">
               <Sparkles size={16} />
@@ -71,8 +111,8 @@ export function Hero() {
             </div>
 
             <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold mb-2 text-white leading-tight">
-              <span className="block animate-slide-up" style={{ animationDelay: '0.2s' }}>FRONTEND</span>
-              <span className="block text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-violet-400 to-fuchsia-400 animate-slide-up" style={{ animationDelay: '0.4s' }}>
+              <span className="block" style={{ animationDelay: '0.2s' }}>FRONTEND</span>
+              <span className="block text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-violet-400 to-fuchsia-400">
                 DEVELOPER
               </span>
             </h1>
@@ -81,16 +121,16 @@ export function Hero() {
               <Typewriter text="Creating Digital Experiences" speed={60} />
             </div>
 
-            <p className="text-slate-400 text-lg leading-relaxed mb-6 max-w-lg animate-fade-in" style={{ animationDelay: '0.8s' }}>
-              Fresh Graduate — ADNSU Computer Engineering, 2022-2026. 
-              Passionate about creating modern, clean, responsive, and elegant websites. 
+            <p className="text-slate-400 text-lg leading-relaxed mb-6 max-w-lg">
+              Fresh Graduate — ADNSU Computer Engineering, 2022-2026.
+              Passionate about creating modern, clean, responsive, and elegant websites.
               Turning ideas and designs into engaging digital experiences.
             </p>
 
             <div className="flex flex-wrap gap-3 mb-8">
               {['React.js', 'Tailwind CSS', 'JavaScript', 'TypeScript'].map((tech, i) => (
                 <span key={tech}
-                  className="px-4 py-2 border border-purple-500/30 text-purple-300 text-sm rounded-lg hover:bg-purple-500/10 hover:border-purple-400 transition-all duration-300 cursor-default animate-fade-in"
+                  className="px-4 py-2 border border-purple-500/30 text-purple-300 text-sm rounded-lg hover:bg-purple-500/10 hover:border-purple-400 transition-all duration-300 cursor-default"
                   style={{ animationDelay: `${1 + i * 0.1}s` }}
                 >
                   {tech}
@@ -99,16 +139,16 @@ export function Hero() {
             </div>
 
             <div className="flex flex-wrap gap-4 mb-8">
-             <a 
-  href="public/Gunay_Sadikova_CV_OnePage (1).pdf"
-  download="public/Gunay_Sadikova_CV_OnePage (1).pdf"
-  target="_blank"
-  rel="noopener noreferrer"
-  className="group flex items-center gap-2 px-6 py-3 bg-white text-black font-medium rounded-lg hover:bg-slate-200 transition-all hover:scale-105 hover:shadow-lg hover:shadow-white/20"
->
-  <Download size={18} className="group-hover:animate-bounce" />
-  Download CV
-</a>
+              <a
+                href="public/Gunay_Sadikova_CV_OnePage (1).pdf"
+                download="public/Gunay_Sadikova_CV_OnePage (1).pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-center gap-2 px-6 py-3 bg-white text-[#0a0514] font-medium rounded-lg hover:bg-slate-200 transition-all hover:scale-105 hover:shadow-lg hover:shadow-white/20"
+              >
+                <Download size={18} className="group-hover:animate-bounce" />
+                Download CV
+              </a>
               <button onClick={() => scrollTo('#portfolio')}
                 className="group flex items-center gap-2 px-6 py-3 border border-slate-600 text-slate-300 rounded-lg hover:border-purple-500 hover:text-purple-400 transition-all hover:scale-105">
                 <ArrowUpRight size={18} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
@@ -121,24 +161,24 @@ export function Hero() {
             </p>
           </div>
 
-          {/* Правая часть — фото с эффектом аккредитации/рамки */}
+          {/* Right — photo */}
           <div className={`relative flex justify-center transition-all duration-1000 ${isLoaded ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-10'}`}>
             <div className="relative" style={{ transform: `perspective(1000px) rotateY(${mousePos.x * 0.5}deg) rotateX(${-mousePos.y * 0.5}deg)`, transition: 'transform 0.3s ease-out' }}>
-              {/* Внешнее свечение */}
-              <div className="absolute -inset-4 bg-gradient-to-r from-purple-600/30 via-violet-600/20 to-fuchsia-600/30 rounded-[2rem] blur-2xl animate-pulse-glow" />
+              {/* Outer glow */}
+              <div className="absolute -inset-4 bg-gradient-to-r from-purple-600/30 via-violet-600/20 to-fuchsia-600/30 rounded-[2rem] blur-2xl animate-pulse" />
 
-              {/* Рамка аккредитации */}
+              {/* Accreditation frame */}
               <div className="relative p-1 rounded-[2rem] bg-gradient-to-br from-purple-500/50 via-violet-500/30 to-purple-500/50">
-                <div className="relative p-2 rounded-[1.8rem] bg-gradient-to-br from-purple-900/80 via-[#0a0a0f] to-violet-900/80">
-                  {/* Угловые декорации */}
+                <div className="relative p-2 rounded-[1.8rem] bg-gradient-to-br from-purple-900/80 via-[#0a0514] to-violet-900/80">
+                  {/* Corner decorations */}
                   <div className="absolute top-4 left-4 w-8 h-8 border-t-2 border-l-2 border-purple-400/60 rounded-tl-lg" />
                   <div className="absolute top-4 right-4 w-8 h-8 border-t-2 border-r-2 border-purple-400/60 rounded-tr-lg" />
                   <div className="absolute bottom-4 left-4 w-8 h-8 border-b-2 border-l-2 border-purple-400/60 rounded-bl-lg" />
                   <div className="absolute bottom-4 right-4 w-8 h-8 border-b-2 border-r-2 border-purple-400/60 rounded-br-lg" />
 
-                  {/* Фото */}
+                  {/* Photo */}
                   <div className="relative w-72 h-96 md:w-80 md:h-[28rem] rounded-[1.5rem] overflow-hidden">
-                    <img 
+                    <img
                       src="https://i.postimg.cc/2SgLFcSS/Gunay-sekil-2026-04-23-170748.png"
                       alt="Gunay Sadikhova"
                       className="w-full h-full object-cover transition-transform duration-700 hover:scale-110"
@@ -147,31 +187,30 @@ export function Hero() {
                         e.target.parentElement.innerHTML = '<div class="w-full h-full bg-gradient-to-br from-purple-900 to-violet-900 flex items-center justify-center text-white text-7xl font-bold">GS</div>'
                       }}
                     />
-                    {/* Overlay градиент */}
                     <div className="absolute inset-0 bg-gradient-to-t from-purple-900/40 via-transparent to-transparent" />
                   </div>
 
-                  {/* Бейдж */}
-                  <div className="absolute -bottom-4 left-1/2 -translate-x-1/2 px-4 py-2 bg-[#0a0a0f] border border-purple-500/30 rounded-full flex items-center gap-2">
+                  {/* Badge */}
+                  <div className="absolute -bottom-4 left-1/2 -translate-x-1/2 px-4 py-2 bg-[#0a0514] border border-purple-500/30 rounded-full flex items-center gap-2">
                     <Fingerprint size={16} className="text-purple-400" />
                     <span className="text-purple-300 text-sm font-medium">Verified Developer</span>
                   </div>
                 </div>
               </div>
 
-              {/* Вращающееся кольцо */}
+              {/* Rotating rings */}
               <div className="absolute -inset-8 border border-purple-500/10 rounded-[2.5rem] animate-spin-slow pointer-events-none" />
               <div className="absolute -inset-12 border border-violet-500/5 rounded-[3rem] animate-spin-slow-reverse pointer-events-none" />
             </div>
           </div>
         </div>
 
-        {/* Статистика с анимациями */}
+        {/* Stats */}
         <div className={`grid grid-cols-3 gap-8 mt-20 pt-8 border-t border-purple-500/10 transition-all duration-1000 delay-500 ${isLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
           {[
-            { icon: <Folder size={24} />, num: '2', label: 'Projects' },
+            { icon: <Folder size={24} />, num: '3', label: 'Projects' },
             { icon: <FileBadge size={24} />, num: '3', label: 'Certificates' },
-            { icon: <CheckCircle size={24} />, num: '2', label: 'Completed Works' },
+            { icon: <CheckCircle size={24} />, num: '3', label: 'Completed Works' },
           ].map((stat, i) => (
             <div key={i} className="text-center group cursor-default">
               <div className="flex items-center justify-center gap-3 mb-2">
@@ -191,14 +230,10 @@ export function Hero() {
   )
 }
 
-// ========== ABOUT (с анимациями) ==========
+// ========== ABOUT ==========
 export function About() {
   return (
-    <section id="about" className="relative py-24 bg-[#0a0a0f] overflow-hidden">
-      {/* Фоновые элементы */}
-      <div className="absolute top-0 left-0 w-96 h-96 bg-purple-600/5 rounded-full blur-3xl" />
-      <div className="absolute bottom-0 right-0 w-96 h-96 bg-violet-600/5 rounded-full blur-3xl" />
-
+    <section id="about" className="relative py-24 overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 relative z-10">
         <FadeIn>
           <div className="text-center mb-16">
@@ -216,7 +251,7 @@ export function About() {
           <FadeIn direction="left">
             <div className="relative group">
               <div className="absolute -inset-4 bg-gradient-to-r from-purple-600/20 to-violet-600/20 rounded-2xl blur-xl group-hover:blur-2xl transition-all duration-500" />
-              <div className="relative bg-[#12121a] border border-purple-500/10 rounded-2xl p-8 hover:border-purple-500/30 transition-all duration-500 hover:-translate-y-2">
+              <div className="relative bg-white/5 backdrop-blur-xl border border-purple-500/20 rounded-2xl p-8 hover:border-purple-500/40 transition-all duration-500 hover:-translate-y-2">
                 <div className="flex items-center gap-3 mb-6">
                   <div className="w-12 h-12 rounded-xl bg-purple-500/10 flex items-center justify-center group-hover:bg-purple-500/20 transition-colors">
                     <Code className="text-purple-400" size={24} />
@@ -246,7 +281,7 @@ export function About() {
                 { icon: <Star size={20} />, title: 'Always Learning',
                   text: 'Constantly learning, improving, and pushing myself to create impactful products. I stay updated with the latest technologies and best practices in web development.' },
               ].map((item, i) => (
-                <div key={i} className="group relative bg-[#12121a] border border-purple-500/10 rounded-xl p-6 hover:border-purple-500/30 transition-all duration-500 hover:-translate-y-2 hover:shadow-lg hover:shadow-purple-500/5">
+                <div key={i} className="group relative bg-white/5 backdrop-blur-xl border border-purple-500/20 rounded-xl p-6 hover:border-purple-500/40 transition-all duration-500 hover:-translate-y-2 hover:shadow-lg hover:shadow-purple-500/10">
                   <div className="flex items-start gap-4">
                     <div className="w-10 h-10 rounded-lg bg-purple-500/10 flex items-center justify-center shrink-0 group-hover:bg-purple-500/20 transition-colors group-hover:scale-110">
                       <span className="text-purple-400">{item.icon}</span>
@@ -266,38 +301,62 @@ export function About() {
   )
 }
 
-// ========== EXPERIENCE (с timeline анимациями) ==========
+// ========== EXPERIENCE ==========
 export function Experience() {
   const experiences = [
     {
-      title: 'Front-End Developer (Stajyer)',
+      title: 'Front-End Developer (Freelance)',
       company: 'KartPak MMC',
+      location: 'Bakı, Azərbaycan',
+      period: '2026 – Hal-hazırda',
+      icon: <Briefcase size={20} />,
+      points: [
+        'React, HTML, CSS və JavaScript texnologiyalarından istifadə edərək kartpak.az veb saytının frontend hissəsini hazırlayıram',
+        'Responsive və müasir istifadəçi interfeyslərinin hazırlanmasına dəstək oluram',
+        'Vizual dizaynın tətbiqi və səhifələrin optimallaşdırılması prosesində iştirak edirəm',
+      ],
+    },
+    {
+      title: 'Front-End Developer (Stajyer)',
+      company: 'AfeaGroup',
       location: 'Bakı, Azərbaycan',
       period: 'Dekabr 2025 – Fevral 2026',
       icon: <Briefcase size={20} />,
       points: [
-        'Worked on frontend tasks using React, HTML, CSS, and JavaScript technologies',
-        'Supported the creation of responsive and modern user interfaces',
-        'Participated in the implementation of visual design and page optimization',
+        'React, HTML, CSS və JavaScript texnologiyalarından istifadə edərək frontend tapşırıqları üzərində çalışmışam',
+        'Responsive və müasir istifadəçi interfeyslərinin hazırlanmasına dəstək olmuşam',
+        'Vizual dizaynın tətbiqi və səhifələrin optimallaşdırılması prosesində iştirak etmişəm',
       ],
     },
     {
-      title: 'Front-End Developer (Hackathon)',
+      title: 'Front-End Developer (Stajyer)',
+      company: 'DataLab',
+      location: 'Bakı, Azərbaycan',
+      period: '2025',
+      icon: <Briefcase size={20} />,
+      points: [
+        'Frontend layihələr üzərində praktiki təcrübə qazanmışam',
+        'HTML, CSS və JavaScript ilə responsiv interfeyslər hazırlamışam',
+        'Komanda mühitində real layihələrdə iştirak etmişəm',
+      ],
+    },
+    {
+      title: 'Front-End Developer (Hackathon İştirakçısı)',
       company: 'PASHA Hackathon 5.0 — PASHA Holding',
       location: 'Bakı',
       period: 'May 2025',
       icon: <Award size={20} />,
       points: [
-        'Participated in frontend development during a 48-hour hackathon',
-        'Created adaptive and responsive layouts for all devices using HTML, CSS, and JavaScript',
-        'Contributed to improving the visual appearance of the product',
-        'Developed teamwork and rapid product development skills',
+        '48 saat davam edən hackathon çərçivəsində frontend hissəsinin hazırlanmasında iştirak etdim',
+        'HTML, CSS və JavaScript istifadə edərək bütün cihazlar üçün adaptive və responsive layoutlar yaratdım',
+        'Məhsulun vizual görünüşünün yaxşılaşdırılmasına töhfə verdim',
+        'Komanda işi və sürətli məhsul inkişafı bacarıqlarını inkişaf etdirdim',
       ],
     },
   ]
 
   return (
-    <section id="experience" className="relative py-24 bg-[#0a0a0f]">
+    <section id="experience" className="relative py-24">
       <div className="max-w-7xl mx-auto px-6">
         <FadeIn>
           <div className="text-center mb-16">
@@ -314,13 +373,13 @@ export function Experience() {
         <div className="relative">
           <div className="absolute left-6 md:left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-purple-500/50 via-violet-500/50 to-transparent" />
           {experiences.map((exp, index) => (
-            <FadeIn key={index} delay={index * 0.2} direction={index % 2 === 0 ? 'left' : 'right'}>
+            <FadeIn key={index} delay={index * 0.15} direction={index % 2 === 0 ? 'left' : 'right'}>
               <div className={`relative flex items-start gap-8 mb-12 ${index % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'}`}>
-                <div className="absolute left-6 md:left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-purple-500 border-4 border-[#0a0a0f] shadow-lg shadow-purple-500/50 z-10 animate-pulse" />
+                <div className="absolute left-6 md:left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-purple-500 border-4 border-[#0a0514] shadow-lg shadow-purple-500/50 z-10 animate-pulse" />
                 <div className={`hidden md:block w-1/2 ${index % 2 === 0 ? 'text-right pr-12' : 'text-left pl-12'}`}>
                   <span className="text-purple-400 text-sm font-medium">{exp.period}</span>
                 </div>
-                <div className="ml-12 md:ml-0 md:w-1/2 bg-[#12121a] border border-purple-500/10 rounded-xl p-6 hover:border-purple-500/30 transition-all duration-500 hover:-translate-y-2 group">
+                <div className="ml-12 md:ml-0 md:w-1/2 bg-white/5 backdrop-blur-xl border border-purple-500/20 rounded-xl p-6 hover:border-purple-500/40 transition-all duration-500 hover:-translate-y-2 group">
                   <div className="flex items-center gap-3 mb-3">
                     <div className="w-10 h-10 rounded-lg bg-purple-500/10 flex items-center justify-center group-hover:bg-purple-500/20 transition-colors group-hover:scale-110">
                       <span className="text-purple-400">{exp.icon}</span>
@@ -362,7 +421,7 @@ export function Education() {
   ]
 
   return (
-    <section id="education" className="relative py-24 bg-[#0a0a0f]">
+    <section id="education" className="relative py-24">
       <div className="max-w-7xl mx-auto px-6">
         <FadeIn>
           <div className="text-center mb-16">
@@ -378,7 +437,7 @@ export function Education() {
 
         <div className="grid md:grid-cols-2 gap-8">
           <FadeIn direction="left">
-            <div className="bg-[#12121a] border border-purple-500/10 rounded-xl p-8 hover:border-purple-500/30 transition-all duration-500 hover:-translate-y-2">
+            <div className="bg-white/5 backdrop-blur-xl border border-purple-500/20 rounded-xl p-8 hover:border-purple-500/40 transition-all duration-500 hover:-translate-y-2">
               <h3 className="text-xl font-semibold text-white mb-6 flex items-center gap-2">
                 <GraduationCap className="text-purple-400" size={24} />
                 Education
@@ -397,7 +456,7 @@ export function Education() {
           </FadeIn>
 
           <FadeIn direction="right">
-            <div className="bg-[#12121a] border border-purple-500/10 rounded-xl p-8 hover:border-purple-500/30 transition-all duration-500 hover:-translate-y-2">
+            <div className="bg-white/5 backdrop-blur-xl border border-purple-500/20 rounded-xl p-8 hover:border-purple-500/40 transition-all duration-500 hover:-translate-y-2">
               <h3 className="text-xl font-semibold text-white mb-6 flex items-center gap-2">
                 <BookOpen className="text-purple-400" size={24} />
                 Courses & Certifications
@@ -422,7 +481,7 @@ export function Education() {
   )
 }
 
-// ========== SKILLS (с анимированными прогресс-барами) ==========
+// ========== SKILLS ==========
 export function Skills() {
   const [animated, setAnimated] = useState(false)
   const sectionRef = useRef(null)
@@ -477,7 +536,7 @@ export function Skills() {
   ]
 
   return (
-    <section id="skills" ref={sectionRef} className="relative py-24 bg-[#0a0a0f]">
+    <section id="skills" ref={sectionRef} className="relative py-24">
       <div className="max-w-7xl mx-auto px-6">
         <FadeIn>
           <div className="text-center mb-16">
@@ -494,7 +553,7 @@ export function Skills() {
         <div className="grid md:grid-cols-3 gap-8">
           {skillCategories.map((category, catIndex) => (
             <FadeIn key={catIndex} delay={catIndex * 0.2}>
-              <div className="bg-[#12121a] border border-purple-500/10 rounded-xl p-6 hover:border-purple-500/30 transition-all duration-500 hover:-translate-y-2 h-full group">
+              <div className="bg-white/5 backdrop-blur-xl border border-purple-500/20 rounded-xl p-6 hover:border-purple-500/40 transition-all duration-500 hover:-translate-y-2 h-full group">
                 <div className="flex items-center gap-3 mb-6">
                   <div className="w-10 h-10 rounded-lg bg-purple-500/10 flex items-center justify-center group-hover:bg-purple-500/20 transition-colors group-hover:scale-110">
                     <span className="text-purple-400">{category.icon}</span>
@@ -508,10 +567,10 @@ export function Skills() {
                         <span className="text-slate-400 text-sm">{skill.name}</span>
                         <span className="text-purple-400 text-xs">{skill.level}%</span>
                       </div>
-                      <div className="h-2 bg-slate-800 rounded-full overflow-hidden">
+                      <div className="h-2 bg-slate-800/50 rounded-full overflow-hidden">
                         <div
                           className="h-full bg-gradient-to-r from-purple-600 to-purple-400 rounded-full transition-all duration-1000 ease-out relative overflow-hidden"
-                          style={{ 
+                          style={{
                             width: animated ? `${skill.level}%` : '0%',
                             transitionDelay: `${index * 100}ms`
                           }}
@@ -531,7 +590,7 @@ export function Skills() {
   )
 }
 
-// ========== PORTFOLIO (супер эффектные карточки) ==========
+// ========== PORTFOLIO ==========
 export function Portfolio() {
   const projects = [
     {
@@ -548,10 +607,17 @@ export function Portfolio() {
       image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&h=400&fit=crop",
       tags: ["JavaScript", "HTML/CSS"],
     },
+    {
+      title: "Zivar Restorant",
+      description: "Restaurant website with elegant design and online menu.",
+      link: "https://zivar-4b2n.vercel.app/",
+      image: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600&h=400&fit=crop",
+      tags: ["React", "Tailwind CSS"],
+    },
   ]
 
   return (
-    <section id="portfolio" className="relative py-24 bg-[#0a0a0f]">
+    <section id="portfolio" className="relative py-24">
       <div className="max-w-7xl mx-auto px-6">
         <FadeIn>
           <div className="text-center mb-16">
@@ -565,29 +631,29 @@ export function Portfolio() {
           </div>
         </FadeIn>
 
-        <div className="grid md:grid-cols-2 gap-8">
+        <div className="grid md:grid-cols-3 gap-8">
           {projects.map((project, index) => (
             <FadeIn key={index} delay={index * 0.2}>
               <a
                 href={project.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group block relative bg-[#12121a] border border-purple-500/10 rounded-2xl overflow-hidden hover:border-purple-500/40 transition-all duration-700 hover:-translate-y-4 hover:shadow-2xl hover:shadow-purple-500/10"
+                className="group block relative bg-white/5 backdrop-blur-xl border border-purple-500/20 rounded-2xl overflow-hidden hover:border-purple-500/40 transition-all duration-700 hover:-translate-y-4 hover:shadow-2xl hover:shadow-purple-500/10"
               >
-                <div className="relative h-64 overflow-hidden">
+                <div className="relative h-56 overflow-hidden">
                   <img
                     src={project.image}
                     alt={project.title}
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0f] via-transparent to-transparent opacity-80" />
-                  <div className="absolute top-4 right-4 w-12 h-12 rounded-full bg-purple-500/20 backdrop-blur-sm flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-500 group-hover:rotate-12">
-                    <ExternalLink size={20} className="text-purple-300" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0a0514] via-transparent to-transparent opacity-80" />
+                  <div className="absolute top-4 right-4 w-10 h-10 rounded-full bg-purple-500/20 backdrop-blur-sm flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-500 group-hover:rotate-12">
+                    <ExternalLink size={18} className="text-purple-300" />
                   </div>
                   <div className="absolute inset-0 bg-purple-600/0 group-hover:bg-purple-600/10 transition-colors duration-500" />
                 </div>
                 <div className="p-6">
-                  <h3 className="text-xl font-bold text-white mb-2 group-hover:text-purple-400 transition-colors duration-300">
+                  <h3 className="text-lg font-bold text-white mb-2 group-hover:text-purple-400 transition-colors duration-300">
                     {project.title}
                   </h3>
                   <p className="text-slate-500 text-sm mb-4">{project.description}</p>
@@ -608,7 +674,7 @@ export function Portfolio() {
   )
 }
 
-// ========== CONTACT (с анимациями) ==========
+// ========== CONTACT ==========
 export function Contact() {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' })
   const [submitted, setSubmitted] = useState(false)
@@ -621,7 +687,7 @@ export function Contact() {
   }
 
   return (
-    <section id="contact" className="relative py-24 bg-[#0a0a0f]">
+    <section id="contact" className="relative py-24">
       <div className="max-w-7xl mx-auto px-6">
         <FadeIn>
           <div className="text-center mb-16">
@@ -654,7 +720,7 @@ export function Contact() {
                   { href: "https://linkedin.com/in/gun-ay-640552361", icon: <Linkedin size={20} />, label: "LinkedIn", value: "linkedin.com/in/gun-ay-640552361", external: true },
                 ].map((item, i) => (
                   <a key={i} href={item.href} {...(item.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                    className="flex items-center gap-4 p-4 bg-[#12121a] border border-purple-500/10 rounded-xl hover:border-purple-500/30 transition-all duration-500 hover:-translate-y-1 group">
+                    className="flex items-center gap-4 p-4 bg-white/5 backdrop-blur-xl border border-purple-500/20 rounded-xl hover:border-purple-500/40 transition-all duration-500 hover:-translate-y-1 group">
                     <div className="w-12 h-12 rounded-lg bg-purple-500/10 flex items-center justify-center group-hover:bg-purple-500/20 transition-colors group-hover:scale-110">
                       <span className="text-purple-400">{item.icon}</span>
                     </div>
@@ -669,7 +735,7 @@ export function Contact() {
           </FadeIn>
 
           <FadeIn direction="right">
-            <form onSubmit={handleSubmit} className="bg-[#12121a] border border-purple-500/10 rounded-xl p-8 hover:border-purple-500/30 transition-all duration-500">
+            <form onSubmit={handleSubmit} className="bg-white/5 backdrop-blur-xl border border-purple-500/20 rounded-xl p-8 hover:border-purple-500/40 transition-all duration-500">
               <h3 className="text-xl font-semibold text-white mb-6">Send a message</h3>
               <div className="space-y-4">
                 {[
@@ -684,7 +750,7 @@ export function Contact() {
                       onChange={(e) => setFormData({ ...formData, [field.name]: e.target.value })}
                       onFocus={() => setFocusedField(field.name)}
                       onBlur={() => setFocusedField(null)}
-                      className={`w-full px-4 py-3 bg-[#0a0a0f] border rounded-lg text-white placeholder-slate-500 focus:outline-none transition-all duration-300 ${
+                      className={`w-full px-4 py-3 bg-[#0a0514]/50 border rounded-lg text-white placeholder-slate-500 focus:outline-none transition-all duration-300 ${
                         focusedField === field.name ? 'border-purple-500/50 shadow-lg shadow-purple-500/10' : 'border-purple-500/20'
                       }`}
                       placeholder={field.placeholder}
@@ -700,7 +766,7 @@ export function Contact() {
                     onFocus={() => setFocusedField('message')}
                     onBlur={() => setFocusedField(null)}
                     rows={4}
-                    className={`w-full px-4 py-3 bg-[#0a0a0f] border rounded-lg text-white placeholder-slate-500 focus:outline-none transition-all duration-300 resize-none ${
+                    className={`w-full px-4 py-3 bg-[#0a0514]/50 border rounded-lg text-white placeholder-slate-500 focus:outline-none transition-all duration-300 resize-none ${
                       focusedField === 'message' ? 'border-purple-500/50 shadow-lg shadow-purple-500/10' : 'border-purple-500/20'
                     }`}
                     placeholder="Your message..."
@@ -725,7 +791,7 @@ export function Contact() {
 // ========== FOOTER ==========
 export function Footer() {
   return (
-    <footer className="relative py-12 bg-[#0a0a0f] border-t border-purple-500/10">
+    <footer className="relative py-12 border-t border-purple-500/10">
       <div className="max-w-7xl mx-auto px-6">
         <div className="flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="text-center md:text-left">
@@ -750,5 +816,68 @@ export function Footer() {
         </div>
       </div>
     </footer>
+  )
+}
+
+// ========== MAIN APP EXPORT ==========
+export default function PortfolioApp() {
+  return (
+    <div className="relative min-h-screen text-white">
+      <AnimatedBackground />
+      <Hero />
+      <About />
+      <Experience />
+      <Education />
+      <Skills />
+      <Portfolio />
+      <Contact />
+      <Footer />
+
+      {/* Global CSS animations */}
+      <style>{`
+        @keyframes gradMove {
+          0% { background-position: 0% 50%; }
+          50% { background-position: 100% 50%; }
+          100% { background-position: 0% 50%; }
+        }
+        @keyframes floatOrb1 {
+          0%, 100% { transform: translateY(0) translateX(0); }
+          50% { transform: translateY(-40px) translateX(30px); }
+        }
+        @keyframes floatOrb2 {
+          0%, 100% { transform: translateY(0) translateX(0); }
+          50% { transform: translateY(30px) translateX(-40px); }
+        }
+        @keyframes floatOrb3 {
+          0%, 100% { transform: translateY(0) translateX(0); }
+          50% { transform: translateY(-30px) translateX(-20px); }
+        }
+        @keyframes floatOrb4 {
+          0%, 100% { transform: translateY(0) translateX(0); }
+          50% { transform: translateY(20px) translateX(25px); }
+        }
+        @keyframes shimmer {
+          0% { transform: translateX(-100%); }
+          100% { transform: translateX(100%); }
+        }
+        @keyframes spin-slow {
+          from { transform: rotate(0deg); }
+          to { transform: rotate(360deg); }
+        }
+        @keyframes spin-slow-reverse {
+          from { transform: rotate(360deg); }
+          to { transform: rotate(0deg); }
+        }
+        .animate-shimmer {
+          animation: shimmer 2s infinite;
+        }
+        .animate-spin-slow {
+          animation: spin-slow 20s linear infinite;
+        }
+        .animate-spin-slow-reverse {
+          animation: spin-slow-reverse 25s linear infinite;
+        }
+      `}</style>
+    </div>
   )
 }
